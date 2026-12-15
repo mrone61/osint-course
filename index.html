@@ -50,8 +50,8 @@ h2{font-size:clamp(35px,5vw,64px);line-height:1.1;margin:16px 0 25px;font-weight
 .module h3{font-size:13px;margin:42px 0 10px;font-weight:400}
 .module p{color:#999;font-size:11px}
 
-/* FORM - RATA TENGAH */
-.register-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+/* FORM - RATA TENGAH & DINAIKAN KE ATAS */
+.register-wrap{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;padding:20px}
 .register-card{border:1px solid var(--line);background:var(--panel);padding:50px 40px;max-width:500px;width:100%}
 .register-card h2{text-align:center;margin-bottom:10px;font-weight:400;font-size:32px}
 .register-card p{color:#999;text-align:center;margin-bottom:30px;font-size:12px}
@@ -94,6 +94,7 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#77
   .module{min-height:170px;padding:16px}
   .section{padding:60px 16px}
   .section h2{font-size:32px}
+  .register-wrap{min-height:calc(100vh - 60px);padding:16px}
   .register-card{padding:35px 20px}
   .radar{width:230px;height:230px}
   .data-lines{font-size:8px}
