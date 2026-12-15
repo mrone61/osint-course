@@ -12,8 +12,9 @@
 
 .topbar{position:sticky;top:0;z-index:30;height:72px;border-bottom:1px solid var(--line);background:#000}
 
-.hero{min-height:720px;max-width:var(--max);margin:auto;display:grid;grid-template-columns:1.1fr.9fr;align-items:center;gap:50px;padding:90px 28px;background:var(--bg)}
-.hero h1{font-size:clamp(64px,9vw,118px);line-height:0.85;margin:25px 0 18px;font-weight:400;color:#fff;letter-spacing:-0.04em}
+/* HERO - DINAIKAN KE ATAS */
+.hero{min-height:auto;max-width:var(--max);margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:start;gap:50px;padding:30px 28px 90px;background:var(--bg)}
+.hero h1{font-size:clamp(64px,9vw,118px);line-height:0.85;margin:0 0 18px;font-weight:400;color:#fff;letter-spacing:-0.04em}
 .hero h1 span{display:block;color:var(--green);font-size:0.28em;letter-spacing:0.25em;line-height:1.2;margin-top:8px;text-align:left}
 .tagline{letter-spacing:.22em;font-size:14px;margin-top:20px}
 .lead{max-width:660px;color:#bbb;line-height:1.75;font-size:15px;margin-top:12px}
@@ -49,22 +50,71 @@ h2{font-size:clamp(35px,5vw,64px);line-height:1.1;margin:16px 0 25px;font-weight
 .module h3{font-size:13px;margin:42px 0 10px;font-weight:400}
 .module p{color:#999;font-size:11px}
 
+/* FORM - RATA TENGAH */
 .register-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
 .register-card{border:1px solid var(--line);background:var(--panel);padding:50px 40px;max-width:500px;width:100%}
 .register-card h2{text-align:center;margin-bottom:10px;font-weight:400;font-size:32px}
 .register-card p{color:#999;text-align:center;margin-bottom:30px;font-size:12px}
-.form-group{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.form-group label{font-size:10px;letter-spacing:.15em;color:#888}
-.form-group input{padding:14px 16px;background:#050505;border:1px solid var(--line);color:var(--text);font-size:14px}
+.form-group{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;align-items:center;text-align:center}
+.form-group label{font-size:10px;letter-spacing:.15em;color:#888;text-align:center;width:100%}
+.form-group input{padding:14px 16px;background:#050505;border:1px solid var(--line);color:var(--text);font-size:14px;width:100%;text-align:center}
+.form-group input::placeholder{text-align:center}
 .form-group input:focus{outline:none;border-color:var(--green)}
 .back-link{text-align:center;margin-top:15px;font-size:10px;color:#777;cursor:pointer}
 .back-link:hover{color:var(--green)}
 
 footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#777;font-size:9px;letter-spacing:.15em;background:var(--bg)}
 
+/* ============ RESPONSIVE SEMUA DEVICE ============ */
+
+/* Laptop / Tablet Landscape */
+@media(max-width:1024px){
+  .hero{gap:30px;padding:25px 24px 70px}
+  .module-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Tablet Portrait */
 @media(max-width:850px){
-.hero{grid-template-columns:1fr;padding-top:75px}
-.module-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr;padding:20px 20px 60px;text-align:center}
+  .hero h1 span{text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .module-grid{grid-template-columns:repeat(2,1fr)}
+  .section{padding:70px 20px}
+  .radar{width:260px;height:260px}
+}
+
+/* HP Besar */
+@media(max-width:600px){
+  .topbar{height:60px}
+  .hero{padding:15px 16px 50px;gap:25px}
+  .hero h1{font-size:58px}
+  .tagline{font-size:12px}
+  .lead{font-size:14px}
+  .module-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .module{min-height:170px;padding:16px}
+  .section{padding:60px 16px}
+  .section h2{font-size:32px}
+  .register-card{padding:35px 20px}
+  .radar{width:230px;height:230px}
+  .data-lines{font-size:8px}
+}
+
+/* HP Kecil */
+@media(max-width:420px){
+  .hero h1{font-size:48px}
+  .hero h1 span{font-size:0.3em;letter-spacing:0.18em}
+  .module-grid{grid-template-columns:1fr}
+  .module{min-height:auto}
+  .module h3{margin:20px 0 8px}
+  .radar{width:210px;height:210px}
+  .register-card{padding:30px 16px}
+  .register-card h2{font-size:26px}
+}
+
+/* PC / Monitor Lebar */
+@media(min-width:1400px){
+  .hero{max-width:1280px;padding-top:40px}
+  .section{max-width:1280px}
 }
 </style>
 </head>
@@ -186,7 +236,6 @@ setInterval(()=>randomDot('dot2'), 1900);
 setInterval(()=>randomDot('dot3'), 2500);
 setInterval(updateCoords, 2000);
 
-
 document.getElementById('daftarForm').addEventListener('submit', function(e){
   e.preventDefault();
   const nama = document.getElementById('nama').value.trim();
@@ -196,4 +245,4 @@ document.getElementById('daftarForm').addEventListener('submit', function(e){
 });
 </script>
 </body>
-  </html>
+</html>
